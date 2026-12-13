@@ -1,0 +1,63 @@
+<!doctype html><html><head><style>html,body{margin:0;background:transparent;overflow:hidden}body.dark{background:#141019}</style></head>
+<body><script>
+if (location.search.includes("dark")) document.body.className = "dark";
+let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const P = (pts) => pts.map(p => p.join(",")).join(" ");
+
+// Same five bands as the LAMA letters: [top colour, bottom colour].
+const BANDS = [["#fbb8f6", "#f293ee"], ["#ec5fe9", "#dc46e6"], ["#b043f0", "#9a33ea"], ["#33cbf2", "#1cb6ec"], ["#6a3be0", "#5a2fd2"]];
+const EDGES = [40, 365, 513, 661, 815, 965];
+
+const outline = [
+  [262, 236], [270, 96], [300, 62], [342, 98], [346, 210],             // back ear
+  [366, 206], [392, 80], [426, 56], [452, 90], [438, 204],             // front ear
+  [478, 200],                                                          // top of the stem
+  [470, 736], [846, 728], [876, 760], [864, 962],                     // foot
+  [252, 966], [240, 940], [244, 260],                                  // bottom, left side
+];
+
+let bands = "", defs = "";
+BANDS.forEach(([a, b], i) => {
+  defs += `<linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  bands += `<rect x="0" y="${EDGES[i]}" width="1024" height="${EDGES[i + 1] - EDGES[i] + 1}" fill="url(#g${i})"/>`;
+});
+// Paper tabs: each band hangs over the next one.
+let tabs = "";
+for (let i = 0; i < BANDS.length - 1; i++) {
+  const y = EDGES[i + 1];
+  let x = 150 + rnd() * 20;
+  while (x < 940) {
+    const w = 40 + rnd() * 14, d1 = 20 + rnd() * 12, d2 = 20 + rnd() * 12;
+    tabs += `<polygon points="${P([[x, y - 4], [x + w, y - 4], [x + w, y + d2], [x, y + d1]])}" fill="${BANDS[i][1]}"/>`;
+    tabs += `<polygon points="${P([[x + w - 1, y - 4], [x + w + 5, y - 4], [x + w + 3, y + Math.max(d1, d2) - 6]])}" fill="rgba(45,12,110,.45)"/>`;
+    x += w + 7;
+  }
+}
+
+document.body.innerHTML = `
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs>${defs}
+  <clipPath id="shape"><polygon points="${P(outline)}"/></clipPath>
+  <filter id="pop" x="-20%" y="-20%" width="140%" height="140%">
+   <feMorphology in="SourceAlpha" operator="dilate" radius="17" result="rim"/>
+   <feFlood flood-color="#fff4ff"/><feComposite in2="rim" operator="in" result="white"/>
+   <feMorphology in="SourceAlpha" operator="dilate" radius="24" result="ga"/>
+   <feGaussianBlur in="ga" stdDeviation="14" result="gb"/>
+   <feFlood flood-color="#8f3dff" flood-opacity=".9"/><feComposite in2="gb" operator="in" result="glow"/>
+   <feMerge><feMergeNode in="glow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+ </defs>
+ <g filter="url(#pop)">
+ <g transform="translate(0 965) skewX(-8) translate(0 -965)">
+  <!-- 3D depth, like the letters -->
+  <polygon points="${P(outline)}" fill="#3a168f" transform="translate(12 14)"/>
+  <g clip-path="url(#shape)">
+   ${bands}${tabs}
+   <!-- inner ears -->
+   <polygon points="${P([[284, 210], [288, 112], [302, 92], [326, 116], [328, 206]])}" fill="#ffd2fa"/>
+   <polygon points="${P([[384, 204], [404, 104], [424, 84], [436, 102], [422, 204]])}" fill="#ffd2fa"/>
+  </g>
+  </g>
+ </g>
+</svg>`;
+</script></body></html>

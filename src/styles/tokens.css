@@ -1,0 +1,79 @@
+/* Design tokens. LAMA uses one dark theme with the violet accent. */
+:root {
+  --accent: rgb(157 92 255);
+  --accent-rgb: 157 92 255;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(var(--accent-rgb) / 0.14);
+  --accent-border: rgb(var(--accent-rgb) / 0.45);
+  --accent-hover: color-mix(in srgb, var(--accent) 86%, white);
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-lg: 15px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --r-pill: 999px;
+
+  --control-h: 32px;
+  --row-h: 52px;
+  --content-pad: 28px;
+  --sidebar-w: 224px;
+  --titlebar-h: 44px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+
+  --danger: #e5484d;
+  --success: #30a46c;
+  --warning: #f0a020;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #101014;
+  --bg-sidebar: #0c0c10;
+  --surface: #17171c;
+  --surface-2: #1d1d23;
+  --surface-3: #26262e;
+  --border: #26262e;
+  --border-strong: #363641;
+  --text: #ededf2;
+  --text-2: #a4a4b3;
+  --text-3: #6e6e7c;
+  --art-fallback: #1f1d27;
+  --shadow: 0 10px 40px rgb(0 0 0 / 0.5);
+  --overlay: rgb(6 6 9 / 0.62);
+  --hover: rgb(255 255 255 / 0.05);
+  --hover-strong: rgb(255 255 255 / 0.08);
+  --active: rgb(255 255 255 / 0.08);
+  --bg-nav: var(--bg-sidebar);
+  --surface-popover: #1c1c22;
+  --surface-dialog: #17171c;
+  --surface-toast: #1d1d24;
+  --surface-input: var(--surface-2);
+  --scrollbar: #34343e;
+  --scrollbar-hover: #4a4a57;
+  --card-border: var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+  }
+}
