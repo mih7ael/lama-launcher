@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mih7ael/lama-launcher/releases/latest"><b>⬇ Download for Windows</b></a>
+  <a href="https://github.com/mih7ael/lama-launcher/releases"><b>⬇ Download for Windows</b></a>
 </p>
 
 ![LAMA LAUNCHER library](docs/library.png)
@@ -35,7 +35,7 @@
 
 ## Install
 
-1. Download the file ending in `x64-setup.exe` from the [latest release](https://github.com/mih7ael/lama-launcher/releases/latest).
+1. Download the file ending in `x64-setup.exe` from the [releases page](https://github.com/mih7ael/lama-launcher/releases).
 2. Run it. It installs for your Windows user only and needs no administrator rights. The `.msi` is also there if you want to install for all users; that one asks for admin rights.
 
 > **"Windows protected your PC"?** The installer isn't code-signed yet, so Windows SmartScreen warns about it. Click **More info → Run anyway**. You can check every line of the code here, and each release is built by GitHub Actions from this repository.
