@@ -1,9 +1,11 @@
-# Builds the installers on GitHub and has SignPath sign them.
-# Starts when a version tag is pushed, e.g. `git tag v0.9.0 && git push --tags`.
-# Needs, in the GitHub repository settings:
+# Builds the installers on GitHub and publishes them as a release draft.
+# Starts when a version tag is pushed, e.g. `git tag v0.9.0-beta && git push origin v0.9.0-beta`.
+# Tags with a "-" (v0.9.0-beta) become pre-releases.
+#
+# Signing happens once SignPath is set up. It needs, in the repository settings:
 #   secret   SIGNPATH_API_TOKEN       (from SignPath)
 #   variable SIGNPATH_ORGANIZATION_ID (from SignPath)
-# The result is a draft release with the signed installers, published by hand.
+# Until then the installers are released unsigned.
 name: Release
 
 on:
@@ -45,6 +47,7 @@ jobs:
           if-no-files-found: error
 
       - name: Sign with SignPath
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
         uses: signpath/github-action-submit-signing-request@v1
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -53,12 +56,30 @@ jobs:
           signing-policy-slug: release-signing
           github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
           wait-for-completion: true
-          output-artifact-directory: signed
+          output-artifact-directory: release
 
-      - name: Draft release
+      - name: Release signed installers
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          files: signed/**
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: release/**
           body: |
+            Download the file ending in `x64-setup.exe` and run it.
+
             Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+      - name: Release unsigned installers
+        if: vars.SIGNPATH_ORGANIZATION_ID == ''
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          body: |
+            Download the file ending in `x64-setup.exe` and run it. It installs for your Windows user only and needs no administrator rights.
+
+            **"Windows protected your PC"?** This build isn't code-signed yet. Click **More info → Run anyway**. It was built by GitHub Actions from this repository's code.
