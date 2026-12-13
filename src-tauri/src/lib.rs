@@ -481,6 +481,7 @@ pub fn run() {
             commands::save_settings,
             commands::reset_settings,
             commands::open_data_folder,
+            commands::open_link,
             commands::exit_app,
         ])
         .build(tauri::generate_context!())

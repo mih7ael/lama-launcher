@@ -873,6 +873,18 @@ pub async fn open_data_folder(state: State<'_, AppState>) -> Cmd<()> {
     system::open_folder(&state.data_dir)
 }
 
+/// Open one of LAMA's own web pages in the default browser. Only these fixed
+/// addresses can be opened; the page never passes a URL.
+#[tauri::command]
+pub async fn open_link(link: String) -> Cmd<()> {
+    let url = match link.as_str() {
+        "discord" => "https://discord.gg/DSuF6XgXMG",
+        "releases" => "https://github.com/mih7ael/lama-launcher/releases",
+        _ => return Err(AppError::new(tr!("Unknown link."))),
+    };
+    launch::process::shell_execute(url, None, None).map(|_| ()).map_err(AppError::new)
+}
+
 #[tauri::command]
 pub async fn exit_app(app: AppHandle) -> Cmd<()> {
     app.exit(0);

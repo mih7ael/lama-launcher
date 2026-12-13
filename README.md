@@ -9,6 +9,8 @@
 
 <p align="center">
   <a href="https://github.com/mih7ael/lama-launcher/releases"><b>⬇ Download for Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://discord.gg/DSuF6XgXMG"><b>💬 Join the Discord</b></a>
 </p>
 
 ![LAMA LAUNCHER library](docs/library.png)
@@ -25,7 +27,7 @@
 - **Desktop shortcuts** for any game or profile.
 - **7 languages:** English, Deutsch, Hrvatski, Français, Español, Русский, Norsk.
 
-![LAMA LAUNCHER home](docs/home.png)
+![LAMA LAUNCHER home](docs/home-screen.png)
 
 ## Light by design
 
@@ -41,6 +43,10 @@
 > **"Windows protected your PC"?** The installer isn't code-signed yet, so Windows SmartScreen warns about it. Click **More info → Run anyway**. You can check every line of the code here, and each release is built by GitHub Actions from this repository.
 
 Requires Windows 10 or 11 (64-bit).
+
+## Bugs and feedback
+
+LAMA is in beta. Found a bug or have an idea? Post it in **#bug-reports** on the [Discord](https://discord.gg/DSuF6XgXMG) (one post per bug, please). You can also open an [issue](https://github.com/mih7ael/lama-launcher/issues) here on GitHub. In the app, Settings → About has a button that opens the Discord.
 
 ## Build from source
 

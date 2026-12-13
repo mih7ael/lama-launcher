@@ -822,5 +822,8 @@
   "The desktop folder could not be found.": "Le dossier du bureau est introuvable.",
   "A shortcut named \"{name}\" already exists on the desktop.": "Un raccourci nommé « {name} » existe déjà sur le bureau.",
   "Includes {time} recorded by {store}, also from before you used LAMA. Sessions are only listed for games started from LAMA.": "Comprend {time} enregistrées par {store}, y compris avant LAMA. Les sessions ne sont listées que pour les jeux lancés depuis LAMA.",
-  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Le temps de jeu total comprend le temps enregistré par Steam et GOG Galaxy avant LAMA."
+  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Le temps de jeu total comprend le temps enregistré par Steam et GOG Galaxy avant LAMA.",
+  "Discord: help and bug reports": "Discord : aide et signalement de bugs",
+  "Check for updates": "Rechercher des mises à jour",
+  "Unknown link.": "Lien inconnu."
 }

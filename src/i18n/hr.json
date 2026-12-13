@@ -839,5 +839,8 @@
   "The desktop folder could not be found.": "Mapa radne površine nije pronađena.",
   "A shortcut named \"{name}\" already exists on the desktop.": "Na radnoj površini već postoji prečac „{name}”.",
   "Includes {time} recorded by {store}, also from before you used LAMA. Sessions are only listed for games started from LAMA.": "Uključuje {time} koje je zabilježio {store}, i iz vremena prije LAMA-e. Sesije se prikazuju samo za igre pokrenute iz LAMA-e.",
-  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Ukupno vrijeme igranja uključuje vrijeme koje su Steam i GOG Galaxy zabilježili prije LAMA-e."
+  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Ukupno vrijeme igranja uključuje vrijeme koje su Steam i GOG Galaxy zabilježili prije LAMA-e.",
+  "Discord: help and bug reports": "Discord: pomoć i prijava grešaka",
+  "Check for updates": "Provjeri ažuriranja",
+  "Unknown link.": "Nepoznata poveznica."
 }

@@ -822,5 +822,8 @@
   "The desktop folder could not be found.": "Der Desktop-Ordner wurde nicht gefunden.",
   "A shortcut named \"{name}\" already exists on the desktop.": "Auf dem Desktop gibt es bereits eine Verknüpfung namens „{name}“.",
   "Includes {time} recorded by {store}, also from before you used LAMA. Sessions are only listed for games started from LAMA.": "Enthält {time}, die {store} erfasst hat, auch aus der Zeit vor LAMA. Sitzungen werden nur für Spiele angezeigt, die über LAMA gestartet wurden.",
-  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Die Gesamtspielzeit enthält Zeit, die Steam und GOG Galaxy vor LAMA erfasst haben."
+  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Die Gesamtspielzeit enthält Zeit, die Steam und GOG Galaxy vor LAMA erfasst haben.",
+  "Discord: help and bug reports": "Discord: Hilfe und Fehlermeldungen",
+  "Check for updates": "Nach Updates suchen",
+  "Unknown link.": "Unbekannter Link."
 }

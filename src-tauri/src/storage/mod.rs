@@ -206,6 +206,12 @@ pub(crate) const MIGRATIONS: &[&str] = &[
     r#"
     ALTER TABLE games ADD COLUMN imported_playtime_secs INTEGER NOT NULL DEFAULT 0;
     "#,
+    // v12: LAMA can now find the covers of newer Steam games. Games that got
+    // no cover (or only a program icon) are looked up again on next start.
+    r#"
+    UPDATE games SET artwork_checked_at = NULL
+     WHERE platform NOT IN ('roblox', 'riot') AND (fetched_artwork IS NULL OR fetched_artwork LIKE '%-icon.png');
+    "#,
 ];
 
 pub struct Db {

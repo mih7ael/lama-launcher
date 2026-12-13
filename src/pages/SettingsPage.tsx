@@ -276,6 +276,11 @@ function DetectionSection() {
   );
 }
 
+/** Versions before 1.0 are betas. */
+function displayVersion(v: string): string {
+  return v.startsWith("0.") ? `${v} beta` : v;
+}
+
 function AboutSection() {
   const version = useStore((s) => s.version);
   const dataDir = useStore((s) => s.dataDir);
@@ -284,12 +289,18 @@ function AboutSection() {
       <div className="about">
         <Wordmark height={96} className="about-logo" />
         <div className="about-text">
-          <div>{t("Version {version}", { version })}</div>
+          <div>{t("Version {version}", { version: displayVersion(version) })}</div>
           <div className="faint">{t("No account, no tracking. The only network access is the optional cover art download.")}</div>
           <div className="faint about-path">
 {t("Data folder:")}{" "}<span className="mono">{dataDir}</span>
           </div>
-          <div>
+          <div className="about-actions">
+            <Button icon="external" onClick={() => void api.openLink("discord").catch(notifyError)}>
+{t("Discord: help and bug reports")}
+</Button>
+            <Button icon="download" onClick={() => void api.openLink("releases").catch(notifyError)}>
+{t("Check for updates")}
+</Button>
             <Button icon="folder" onClick={() => void api.openDataFolder().catch(notifyError)}>
 {t("Open data folder")}
 </Button>

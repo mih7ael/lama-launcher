@@ -822,5 +822,8 @@
   "The desktop folder could not be found.": "Fant ikke skrivebordsmappen.",
   "A shortcut named \"{name}\" already exists on the desktop.": "Det finnes allerede en snarvei som heter «{name}» på skrivebordet.",
   "Includes {time} recorded by {store}, also from before you used LAMA. Sessions are only listed for games started from LAMA.": "Inkluderer {time} registrert av {store}, også fra før du brukte LAMA. Økter vises bare for spill startet fra LAMA.",
-  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Total spilletid inkluderer tid Steam og GOG Galaxy registrerte før du brukte LAMA."
+  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Total spilletid inkluderer tid Steam og GOG Galaxy registrerte før du brukte LAMA.",
+  "Discord: help and bug reports": "Discord: hjelp og feilrapporter",
+  "Check for updates": "Se etter oppdateringer",
+  "Unknown link.": "Ukjent lenke."
 }

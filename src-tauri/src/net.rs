@@ -13,6 +13,7 @@ use windows_sys::Win32::Networking::WinHttp::*;
 fn host_allowed(host: &str) -> bool {
     const EXACT: &[&str] = &[
         "store.steampowered.com",
+        "api.steampowered.com",
         "cdn.cloudflare.steamstatic.com",
         "cdn.akamai.steamstatic.com",
         "shared.akamai.steamstatic.com",

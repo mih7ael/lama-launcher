@@ -822,5 +822,8 @@
   "The desktop folder could not be found.": "No se encontró la carpeta del escritorio.",
   "A shortcut named \"{name}\" already exists on the desktop.": "Ya existe un acceso directo llamado «{name}» en el escritorio.",
   "Includes {time} recorded by {store}, also from before you used LAMA. Sessions are only listed for games started from LAMA.": "Incluye {time} registrados por {store}, también de antes de usar LAMA. Las sesiones solo se muestran para juegos iniciados desde LAMA.",
-  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "El tiempo de juego total incluye el tiempo que Steam y GOG Galaxy registraron antes de LAMA."
+  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "El tiempo de juego total incluye el tiempo que Steam y GOG Galaxy registraron antes de LAMA.",
+  "Discord: help and bug reports": "Discord: ayuda y reporte de errores",
+  "Check for updates": "Buscar actualizaciones",
+  "Unknown link.": "Enlace desconocido."
 }

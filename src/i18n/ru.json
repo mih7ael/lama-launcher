@@ -856,5 +856,8 @@
   "The desktop folder could not be found.": "Не удалось найти папку рабочего стола.",
   "A shortcut named \"{name}\" already exists on the desktop.": "На рабочем столе уже есть ярлык «{name}».",
   "Includes {time} recorded by {store}, also from before you used LAMA. Sessions are only listed for games started from LAMA.": "Включает {time}, записанные {store}, в том числе до LAMA. Сеансы показываются только для игр, запущенных из LAMA.",
-  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Общее время игры включает время, записанное Steam и GOG Galaxy до LAMA."
+  "Total playtime includes time Steam and GOG Galaxy recorded before you used LAMA.": "Общее время игры включает время, записанное Steam и GOG Galaxy до LAMA.",
+  "Discord: help and bug reports": "Discord: помощь и сообщения об ошибках",
+  "Check for updates": "Проверить обновления",
+  "Unknown link.": "Неизвестная ссылка."
 }

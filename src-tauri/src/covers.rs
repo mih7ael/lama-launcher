@@ -173,8 +173,12 @@ pub fn delete_own(data_dir: &Path, path: &str) {
 
 fn find_cover(job: &Job, epic: &mut Option<HashMap<String, String>>) -> Option<(Vec<u8>, &'static str)> {
     let id = job.platform_id.as_deref().unwrap_or("");
+    if job.platform == Platform::Steam && id.chars().all(|c| c.is_ascii_digit()) && !id.is_empty() {
+        if let Some(img) = steam_cover(id) {
+            return Some(img);
+        }
+    }
     let direct = match job.platform {
-        Platform::Steam if id.chars().all(|c| c.is_ascii_digit()) && !id.is_empty() => Some(steam_cover_url(id)),
         Platform::Epic => {
             let catalog = epic.get_or_insert_with(epic_catalog);
             epic_item_id(job).and_then(|item| catalog.get(&item).cloned())
@@ -189,11 +193,36 @@ fn find_cover(job: &Job, epic: &mut Option<HashMap<String, String>>) -> Option<(
     if matches!(job.platform, Platform::Roblox | Platform::Riot) {
         return None;
     }
-    steam_search(&job.name).and_then(|app_id| download_image(&steam_cover_url(&app_id)))
+    steam_search(&job.name).and_then(|app_id| steam_cover(&app_id))
 }
 
-fn steam_cover_url(app_id: &str) -> String {
-    format!("https://cdn.cloudflare.steamstatic.com/steam/apps/{app_id}/library_600x900.jpg")
+/// Portrait cover of a Steam app. Older games have it at a fixed address;
+/// newer ones (2025 on) only under a per-image folder that Steam's store
+/// service names, so ask it when the fixed address has nothing.
+fn steam_cover(app_id: &str) -> Option<(Vec<u8>, &'static str)> {
+    let fixed = format!("https://cdn.cloudflare.steamstatic.com/steam/apps/{app_id}/library_600x900.jpg");
+    download_image(&fixed).or_else(|| steam_store_cover_url(app_id).and_then(|u| download_image(&u)))
+}
+
+fn steam_store_cover_url(app_id: &str) -> Option<String> {
+    let query = format!(
+        r#"{{"ids":[{{"appid":{app_id}}}],"context":{{"language":"english","country_code":"US"}},"data_request":{{"include_assets":true}}}}"#
+    );
+    let url = format!("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json={}", net::encode(&query));
+    let body = net::get(&url, 256 * 1024).ok()??;
+    parse_store_cover(&body)
+}
+
+/// Cover address from an `IStoreBrowseService/GetItems` answer.
+fn parse_store_cover(body: &[u8]) -> Option<String> {
+    let v: serde_json::Value = serde_json::from_slice(body).ok()?;
+    let assets = v.get("response")?.get("store_items")?.get(0)?.get("assets")?;
+    let file = assets.get("library_capsule")?.as_str()?;
+    let format = assets.get("asset_url_format")?.as_str()?;
+    if !format.contains("${FILENAME}") || file.contains("..") {
+        return None;
+    }
+    Some(format!("https://shared.akamai.steamstatic.com/store_item_assets/{}", format.replace("${FILENAME}", file)))
 }
 
 /// Download and check that the result really is an image.
@@ -428,6 +457,24 @@ pub fn exe_icon_png(path: &Path) -> Option<Vec<u8>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_new_steam_cover_address() {
+        let body = br#"{"response":{"store_items":[{"assets":{"asset_url_format":"steam/apps/4080220/${FILENAME}?t=1796407205","library_capsule":"81210d536b70c14e4cf9725f3f03d82bf64e5e25/library_capsule.jpg"}}]}}"#;
+        assert_eq!(
+            parse_store_cover(body).as_deref(),
+            Some("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/81210d536b70c14e4cf9725f3f03d82bf64e5e25/library_capsule.jpg?t=1796407205")
+        );
+        assert_eq!(parse_store_cover(br#"{"response":{"store_items":[{"assets":{}}]}}"#), None);
+        assert_eq!(parse_store_cover(b"not json"), None);
+    }
+
+    #[test]
+    #[ignore = "uses the internet"]
+    fn finds_old_and_new_steam_covers() {
+        assert!(steam_cover("730").is_some(), "Counter-Strike 2 (old address)");
+        assert!(steam_cover("4080220").is_some(), "EA SPORTS FC 27 (new address)");
+    }
 
     #[test]
     fn title_matching_is_exact_after_normalizing() {

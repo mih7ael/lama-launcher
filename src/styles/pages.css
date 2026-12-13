@@ -792,6 +792,11 @@
   gap: 6px;
   min-width: 0;
 }
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .about-path {
   font-size: var(--fs-sm);
   word-break: break-all;
